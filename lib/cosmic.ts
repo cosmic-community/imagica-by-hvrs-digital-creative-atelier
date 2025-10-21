@@ -7,11 +7,6 @@ export const cosmic = createBucketClient({
   writeKey: process.env.COSMIC_WRITE_KEY as string,
 });
 
-// Error helper
-function hasStatus(error: unknown): error is { status: number } {
-  return typeof error === 'object' && error !== null && 'status' in error;
-}
-
 // Fetch all projects
 export async function getProjects(): Promise<Project[]> {
   try {
